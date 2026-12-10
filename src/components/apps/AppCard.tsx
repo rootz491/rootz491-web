@@ -1,0 +1,79 @@
+import { toolHost } from '@/lib/tools';
+import type { App } from '@/lib/content/types';
+import Link from 'next/link';
+
+const linkClass =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors';
+
+export function AppCard({ app, as: Heading = 'h3' }: { app: App; as?: 'h2' | 'h3' }) {
+  const host = toolHost(app.url);
+
+  return (
+    <article className='flex h-full flex-col gap-4 rounded-2xl border border-border bg-surface p-6 transition-[border-color] duration-300 hover:border-cream/20'>
+      <div className='space-y-1'>
+        <div className='flex items-start justify-between gap-3'>
+          <Heading className='text-h3 text-cream'>{app.name}</Heading>
+          <span
+            className={
+              app.status === 'live'
+                ? 'shrink-0 rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-cream'
+                : 'shrink-0 rounded-full border border-dashed border-border px-2.5 py-0.5 text-xs font-medium text-cream-muted'
+            }
+          >
+            {app.status === 'live' ? 'Live' : 'Beta'}
+          </span>
+        </div>
+        <p className='font-mono text-xs text-cream-muted'>{host}</p>
+      </div>
+
+      <p className='text-sm font-medium text-cream'>{app.tagline}</p>
+      <p className='text-sm leading-relaxed text-cream-muted'>{app.description}</p>
+
+      {app.platform.length > 0 && (
+        <ul aria-label='Platform' className='flex flex-wrap gap-2'>
+          {app.platform.map(p => (
+            <li
+              key={p}
+              className='rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 text-xs font-medium text-cream'
+            >
+              {p}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <p className='text-xs text-cream-muted'>{app.stack.join(' · ')}</p>
+
+      <div className='mt-auto -mx-3 flex flex-wrap items-center gap-1 pt-2'>
+        <a
+          href={app.url}
+          target='_blank'
+          rel='noopener noreferrer'
+          aria-label={`Visit ${app.name} (opens in a new tab)`}
+          className={`${linkClass} text-cream hover:bg-surface-elevated`}
+        >
+          Visit <span aria-hidden='true'>↗</span>
+        </a>
+        {app.githubUrl && (
+          <a
+            href={app.githubUrl}
+            target='_blank'
+            rel='noopener noreferrer'
+            aria-label={`${app.name} source on GitHub (opens in a new tab)`}
+            className={`${linkClass} text-cream-muted hover:text-cream`}
+          >
+            Source
+          </a>
+        )}
+        {app.caseStudyHref && (
+          <Link
+            href={app.caseStudyHref}
+            className={`${linkClass} text-cream-muted hover:text-cream`}
+          >
+            Case study
+          </Link>
+        )}
+      </div>
+    </article>
+  );
+}
