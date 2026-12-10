@@ -130,6 +130,33 @@ export const ToolsSchema = z.object({
   items: z.array(ToolSchema),
 });
 
+export const AppCategorySchema = z.enum([
+  'Writing',
+  'Utilities',
+  'Personal',
+  'Client work',
+]);
+
+export const AppSchema = z.object({
+  slug: z.string(),
+  name: z.string(),
+  url: z.string().url(),
+  tagline: z.string(),
+  description: z.string(),
+  category: AppCategorySchema,
+  stack: z.array(z.string()),
+  platform: z.array(z.string()),
+  githubUrl: z.string().url().optional(),
+  caseStudyHref: z.string().optional(),
+  status: z.enum(['live', 'beta']),
+});
+
+export const AppsSchema = z.object({
+  title: z.string(),
+  subtitle: z.string(),
+  items: z.array(AppSchema),
+});
+
 export const ExperienceRoleSchema = z.object({
   title: z.string(),
   employmentType: z.string().optional(),
@@ -266,6 +293,9 @@ export type Project = z.infer<typeof ProjectSchema>;
 export type ProjectsContent = z.infer<typeof ProjectsSchema>;
 export type Tool = z.infer<typeof ToolSchema>;
 export type ToolCategory = z.infer<typeof ToolCategorySchema>;
+export type App = z.infer<typeof AppSchema>;
+export type AppCategory = z.infer<typeof AppCategorySchema>;
+export type AppsContent = z.infer<typeof AppsSchema>;
 export type ToolsContent = z.infer<typeof ToolsSchema>;
 export type ExperienceContent = z.infer<typeof ExperienceSchema>;
 export type ServicesContent = z.infer<typeof ServicesSchema>;

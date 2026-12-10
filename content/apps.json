@@ -1,0 +1,96 @@
+{
+  "title": "Apps",
+  "subtitle": "Small apps I built and run on subdomains of rootz491.com, mostly on Cloudflare Workers.",
+  "items": [
+    {
+      "slug": "blog",
+      "name": "Fieldnotes",
+      "url": "https://blog.rootz491.com/",
+      "tagline": "A small static blog, written in Sanity.",
+      "description": "Static Astro site with a Sanity Studio for writing. Posts rebuild on publish and are served as Worker static assets, with a D1-backed comments endpoint.",
+      "category": "Writing",
+      "stack": ["Astro", "TypeScript", "Sanity"],
+      "platform": ["Workers", "D1"],
+      "status": "live"
+    },
+    {
+      "slug": "letters",
+      "name": "Letters from rootz",
+      "url": "https://letters.rootz491.com/",
+      "tagline": "A newsletter with double opt-in and one-click unsubscribe.",
+      "description": "A zero-dependency Worker that handles signup, confirmation and sending. Unsubscribing erases the subscriber and their consent rows.",
+      "category": "Writing",
+      "stack": ["TypeScript", "Resend", "Turnstile"],
+      "platform": ["Workers", "D1"],
+      "status": "live"
+    },
+    {
+      "slug": "travel",
+      "name": "Travel",
+      "url": "https://travel.rootz491.com/",
+      "tagline": "A personal travel archive: a timeline of trips with a quiet map.",
+      "description": "Public and read-only, with an upload page for posting from my phone behind Cloudflare Access. Photos live in R2 and photo GPS is never stored.",
+      "category": "Personal",
+      "stack": ["TypeScript", "Vanilla JS"],
+      "platform": ["Workers", "D1", "R2", "Access"],
+      "status": "live"
+    },
+    {
+      "slug": "tools",
+      "name": "Tools Hub",
+      "url": "https://tools.rootz491.com/",
+      "tagline": "Browser-only dev utilities and a few recon tools.",
+      "description": "JSON, JWT, regex, cron and more run entirely in the browser. The recon pages call a rate-limited Worker API.",
+      "category": "Utilities",
+      "stack": ["TypeScript", "Vanilla JS"],
+      "platform": ["Workers", "Durable Objects"],
+      "status": "live"
+    },
+    {
+      "slug": "paste",
+      "name": "Pastebin",
+      "url": "https://paste.rootz491.com/",
+      "tagline": "Share text with expiry and burn-after-read.",
+      "description": "Paste some text, pick an expiry, and send the link. Burn-after-read pastes delete themselves on first view.",
+      "category": "Utilities",
+      "stack": ["TypeScript"],
+      "platform": ["Workers"],
+      "status": "live"
+    },
+    {
+      "slug": "request-bin",
+      "name": "Request Bin",
+      "url": "https://bin.rootz491.com/",
+      "tagline": "Capture and inspect incoming webhooks.",
+      "description": "Get a throwaway URL, point a webhook at it, and read the raw requests as they arrive.",
+      "category": "Utilities",
+      "stack": ["TypeScript"],
+      "platform": ["Workers"],
+      "status": "live"
+    },
+    {
+      "slug": "akira",
+      "name": "Addy: Artist Gallery",
+      "url": "https://akira.rootz491.com/",
+      "tagline": "Portfolio for a digital artist.",
+      "description": "A category-based gallery of digital art, traditional art and manga panels, managed by the artist in Sanity.",
+      "category": "Client work",
+      "stack": ["Next.js", "TypeScript", "Sanity", "Tailwind CSS"],
+      "platform": [],
+      "status": "live",
+      "caseStudyHref": "/projects/akira"
+    },
+    {
+      "slug": "artbyshul",
+      "name": "Studio Youkai",
+      "url": "https://artbyshul.rootz491.com/",
+      "tagline": "Sketch and illustration portfolio for a digital artist.",
+      "description": "A gallery of original artwork and story illustrations, with content managed in Sanity.",
+      "category": "Client work",
+      "stack": ["Next.js", "TypeScript", "Sanity", "Tailwind CSS"],
+      "platform": [],
+      "status": "live",
+      "caseStudyHref": "/projects/artbyshul"
+    }
+  ]
+}

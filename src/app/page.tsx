@@ -1,3 +1,4 @@
+import { AppsSection } from '@/components/sections/AppsSection';
 import { BlogsSection } from '@/components/sections/BlogsSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ContactSection } from '@/components/sections/ContactSection';
@@ -23,6 +24,7 @@ export default async function HomePage() {
       <AboutSection preview />
       <SkillsSection preview />
       <ProjectsSection preview />
+      <AppsSection preview />
       <ExperienceSection preview />
       <BlogsSection preview ownBlogPosts={ownBlogPosts} />
       <ServicesSection preview />

@@ -1,3 +1,4 @@
+import appsData from '../../../content/apps.json';
 import blogsData from '../../../content/blogs.json';
 import aboutData from '../../../content/about.json';
 import contactData from '../../../content/contact.json';
@@ -10,6 +11,7 @@ import siteData from '../../../content/site.json';
 import skillsData from '../../../content/skills.json';
 import toolsData from '../../../content/tools.json';
 import {
+  AppsSchema,
   BlogsSchema,
   AboutSchema,
   ContactSchema,
@@ -21,6 +23,8 @@ import {
   SiteSchema,
   SkillsSchema,
   ToolsSchema,
+  type AppCategory,
+  type AppsContent,
   type BlogsContent,
   type AboutContent,
   type ContactContent,
@@ -44,6 +48,7 @@ let cache: {
   skills: SkillsContent;
   projects: ProjectsContent;
   tools: ToolsContent;
+  apps: AppsContent;
   experience: ExperienceContent;
   services: ServicesContent;
   contact: ContactContent;
@@ -61,6 +66,7 @@ function loadAll() {
     skills: SkillsSchema.parse(skillsData),
     projects: ProjectsSchema.parse(projectsData),
     tools: ToolsSchema.parse(toolsData),
+    apps: AppsSchema.parse(appsData),
     experience: ExperienceSchema.parse(experienceData),
     services: ServicesSchema.parse(servicesData),
     contact: ContactSchema.parse(contactData),
@@ -105,6 +111,14 @@ export function getTools(): ToolsContent {
 
 export function getToolCategories(): ToolCategory[] {
   return Array.from(new Set(getTools().items.map(t => t.category)));
+}
+
+export function getApps(): AppsContent {
+  return loadAll().apps;
+}
+
+export function getAppCategories(): AppCategory[] {
+  return Array.from(new Set(getApps().items.map(a => a.category)));
 }
 
 export function getExperience(): ExperienceContent {
