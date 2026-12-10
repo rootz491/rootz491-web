@@ -1,20 +1,64 @@
 'use client';
 
-import { getSite } from '@/lib/content';
+import { CommandPalette } from '@/components/command/CommandPalette';
+import { CommandTrigger } from '@/components/command/CommandTrigger';
+import {
+  getApps,
+  getContact,
+  getProjects,
+  getSite,
+  getTools,
+} from '@/lib/content';
+import { isOpenShortcut, type PaletteSource } from '@/lib/commandPalette';
 import { isPlainAnchor } from '@/lib/nav';
 import { cn } from '@/lib/utils';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLenis } from 'lenis/react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export function Header() {
   const site = getSite();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const pillRef = useRef<HTMLButtonElement>(null);
+  const iconRef = useRef<HTMLButtonElement>(null);
+  const paletteSource = useMemo<PaletteSource>(
+    () => ({
+      nav: site.nav.links,
+      resume: site.nav.resume,
+      projects: getProjects().items,
+      apps: getApps().items,
+      tools: getTools().items,
+      email: getContact().email,
+      newsletterHref: site.newsletter.href,
+    }),
+    [site]
+  );
+  const getFallbackFocus = useCallback(() => {
+    const pill = pillRef.current;
+    return pill && pill.offsetParent !== null ? pill : iconRef.current;
+  }, []);
+
+  // Ctrl/Cmd+K anywhere, or "/" when focus is not in an input.
+  useEffect(() => {
+    const onKeydown = (e: KeyboardEvent) => {
+      if (!isOpenShortcut(e)) return;
+      e.preventDefault();
+      setPaletteOpen(true);
+    };
+    document.addEventListener('keydown', onKeydown);
+    return () => document.removeEventListener('keydown', onKeydown);
+  }, []);
   const lenis = useLenis();
   const { scrollY } = useScroll();
 
@@ -114,6 +158,11 @@ export function Header() {
               </Link>
             );
           })}
+          <CommandTrigger
+            ref={pillRef}
+            variant='pill'
+            onOpen={() => setPaletteOpen(true)}
+          />
           <a
             href={site.nav.resume.href}
             download
@@ -124,17 +173,31 @@ export function Header() {
           </a>
         </div>
 
-        <button
-          type='button'
-          aria-expanded={open}
-          aria-controls='mobile-menu'
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          className='lg:hidden h-11 w-11 rounded-md text-cream flex items-center justify-center'
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X className='h-6 w-6' /> : <Menu className='h-6 w-6' />}
-        </button>
+        <div className='flex items-center lg:hidden'>
+          <CommandTrigger
+            ref={iconRef}
+            variant='icon'
+            onOpen={() => setPaletteOpen(true)}
+          />
+          <button
+            type='button'
+            aria-expanded={open}
+            aria-controls='mobile-menu'
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className='h-11 w-11 rounded-md text-cream flex items-center justify-center'
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X className='h-6 w-6' /> : <Menu className='h-6 w-6' />}
+          </button>
+        </div>
       </nav>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        source={paletteSource}
+        getFallbackFocus={getFallbackFocus}
+      />
 
       <AnimatePresence>
         {open && (
@@ -160,7 +223,9 @@ export function Header() {
                       onClick={() => setOpen(false)}
                       className={cn(
                         'block py-3 text-base font-medium transition-colors hover:text-cream',
-                        pathname === link.href ? 'text-cream' : 'text-cream-muted'
+                        pathname === link.href
+                          ? 'text-cream'
+                          : 'text-cream-muted'
                       )}
                     >
                       {link.label}
