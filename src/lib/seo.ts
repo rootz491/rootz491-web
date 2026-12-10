@@ -9,6 +9,9 @@ interface SEOProps {
   ogImage?: string;
 }
 
+/** Route prefixes that ship their own opengraph-image / twitter-image. */
+export const GENERATED_OG_PATHS = ['/', '/projects', '/apps', '/tools', '/blog', '/hire', '/about'];
+
 export function generateMetadata({
   title,
   description,
@@ -33,6 +36,14 @@ export function generateMetadata({
 
   const metaDescription = description || site.seo.defaultDescription;
   const url = `${baseUrl}${path}`;
+  /**
+   * Routes with a file-based opengraph-image / twitter-image. Next merges
+   * those into metadata, but an explicit `images` entry would override them,
+   * so for these routes (and the root layout) we omit `images` entirely.
+   * Other routes fall back to the static image from site.json.
+   */
+  const hasGeneratedImage =
+    !ogImage && (path === '' || GENERATED_OG_PATHS.some(p => path === p || path.startsWith(`${p}/`)));
   const resolvedOgImage = ogImage || site.seo.ogImage;
 
   return {
@@ -50,7 +61,7 @@ export function generateMetadata({
       title: ogTitle,
       description: metaDescription,
       siteName: site.brand.name,
-      images: [{ url: resolvedOgImage, width: 1200, height: 630 }],
+      ...(hasGeneratedImage ? {} : { images: [{ url: resolvedOgImage, width: 1200, height: 630 }] }),
     },
     twitter: {
       card: 'summary_large_image',
@@ -58,7 +69,7 @@ export function generateMetadata({
       creator: site.seo.twitter,
       title: ogTitle,
       description: metaDescription,
-      images: [resolvedOgImage],
+      ...(hasGeneratedImage ? {} : { images: [resolvedOgImage] }),
     },
     icons: {
       icon: site.brand.favicon,
