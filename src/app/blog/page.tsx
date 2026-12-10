@@ -1,3 +1,5 @@
+import { Reveal } from '@/components/motion/Reveal';
+import { NewsletterCTA } from '@/components/newsletter/NewsletterCTA';
 import { BlogsSection } from '@/components/sections/BlogsSection';
 import { getBlogs } from '@/lib/content';
 import { getOwnBlogPosts } from '@/lib/ownBlogFeed.server';
@@ -18,6 +20,13 @@ export default async function BlogPage() {
   return (
     <div className='pt-8'>
       <BlogsSection headingAs='h1' ownBlogPosts={ownBlogPosts} />
+      <section className='pb-16 md:pb-24'>
+        <div className='container px-6'>
+          <Reveal>
+            <NewsletterCTA variant='card' />
+          </Reveal>
+        </div>
+      </section>
     </div>
   );
 }
