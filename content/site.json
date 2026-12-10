@@ -40,6 +40,12 @@
     "url": "https://rootz491.com"
   },
   "footer": {
-    "note": "© 2025 Karan Sharma. Built with Next.js."
+    "note": "Built with Next.js."
+  },
+  "newsletter": {
+    "heading": "Letters from rootz",
+    "pitch": "Occasional letters about what I'm building and learning.",
+    "cta": "Subscribe",
+    "href": "https://letters.rootz491.com/"
   }
 }

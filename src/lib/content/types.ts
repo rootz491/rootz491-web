@@ -37,6 +37,12 @@ export const SiteSchema = z.object({
   footer: z.object({
     note: z.string(),
   }),
+  newsletter: z.object({
+    heading: z.string(),
+    pitch: z.string(),
+    cta: z.string(),
+    href: z.string().url(),
+  }),
 });
 
 export const ProfileSchema = z.object({
