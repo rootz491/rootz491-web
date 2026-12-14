@@ -1,3 +1,5 @@
+import { AppHealthDot } from '@/components/apps/AppHealthDot';
+import type { AppHealth } from '@/lib/appStatus';
 import { toolHost } from '@/lib/tools';
 import type { App } from '@/lib/content/types';
 import Link from 'next/link';
@@ -5,7 +7,15 @@ import Link from 'next/link';
 const linkClass =
   'inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors';
 
-export function AppCard({ app, as: Heading = 'h3' }: { app: App; as?: 'h2' | 'h3' }) {
+export function AppCard({
+  app,
+  as: Heading = 'h3',
+  health,
+}: {
+  app: App;
+  as?: 'h2' | 'h3';
+  health?: AppHealth;
+}) {
   const host = toolHost(app.url);
 
   return (
@@ -23,7 +33,10 @@ export function AppCard({ app, as: Heading = 'h3' }: { app: App; as?: 'h2' | 'h3
             {app.status === 'live' ? 'Live' : 'Beta'}
           </span>
         </div>
-        <p className='font-mono text-xs text-cream-muted'>{host}</p>
+        <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
+          <p className='font-mono text-xs text-cream-muted'>{host}</p>
+          {health && <AppHealthDot health={health} />}
+        </div>
       </div>
 
       <p className='text-sm font-medium text-cream'>{app.tagline}</p>
