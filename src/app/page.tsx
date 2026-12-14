@@ -7,7 +7,9 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { SkillsSection } from '@/components/sections/SkillsSection';
+import { TravelSection } from '@/components/sections/TravelSection';
 import { getOwnBlogPosts } from '@/lib/ownBlogFeed.server';
+import { getTravelPosts } from '@/lib/travelFeed.server';
 import { generateMetadata } from '@/lib/seo';
 
 export const metadata = generateMetadata({ path: '/' });
@@ -16,7 +18,7 @@ export const metadata = generateMetadata({ path: '/' });
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const ownBlogPosts = await getOwnBlogPosts();
+  const [ownBlogPosts, travelPosts] = await Promise.all([getOwnBlogPosts(), getTravelPosts()]);
 
   return (
     <>
@@ -25,6 +27,7 @@ export default async function HomePage() {
       <SkillsSection preview />
       <ProjectsSection preview />
       <AppsSection preview />
+      <TravelSection posts={travelPosts} />
       <ExperienceSection preview />
       <BlogsSection preview ownBlogPosts={ownBlogPosts} />
       <ServicesSection preview />

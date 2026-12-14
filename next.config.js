@@ -10,6 +10,12 @@ const nextConfig = {
         hostname: 'images.unsplash.com',
         pathname: '/**',
       },
+      // Travel archive photos (the feed's og renditions), optimized by next/image.
+      {
+        protocol: 'https',
+        hostname: 'travel.rootz491.com',
+        pathname: '/i/**',
+      },
     ],
     formats: ['image/avif', 'image/webp'],
   },
