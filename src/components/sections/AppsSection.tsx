@@ -44,7 +44,12 @@ export function AppsSection({
           <Stagger className='grid gap-6 md:grid-cols-2 lg:grid-cols-4'>
             {featured.map(app => (
               <StaggerItem key={app.slug} className='h-full'>
-                <AppCard app={app} as={CardHeading} health={health?.[app.slug]} />
+                <AppCard
+                  app={app}
+                  as={CardHeading}
+                  health={health?.[app.slug]}
+                  bannerSizes='(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 300px'
+                />
               </StaggerItem>
             ))}
           </Stagger>

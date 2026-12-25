@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import { AppsSchema } from '../src/lib/content/types.ts';
@@ -30,6 +30,13 @@ describe('apps.json', () => {
       if (app.githubUrl) assert.equal(new URL(app.githubUrl).hostname, 'github.com', app.slug);
       if (app.caseStudyHref) assert.match(app.caseStudyHref, /^\/projects\/[a-z0-9-]+$/, app.slug);
     }
+  });
+
+  it('has its own banner file for every app', () => {
+    for (const app of apps.items) {
+      assert.ok(existsSync(new URL(`../public${app.banner}`, import.meta.url)), app.slug);
+    }
+    assert.equal(new Set(apps.items.map(a => a.banner)).size, apps.items.length);
   });
 
   it('covers the expected apps', () => {

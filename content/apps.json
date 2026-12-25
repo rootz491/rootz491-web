@@ -4,6 +4,7 @@
   "items": [
     {
       "slug": "blog",
+      "banner": "/images/apps/blog.webp",
       "name": "Fieldnotes",
       "url": "https://blog.rootz491.com/",
       "tagline": "A small static blog, written in Sanity.",
@@ -15,6 +16,7 @@
     },
     {
       "slug": "letters",
+      "banner": "/images/apps/letters.webp",
       "name": "Letters from rootz",
       "url": "https://letters.rootz491.com/",
       "tagline": "A newsletter with double opt-in and one-click unsubscribe.",
@@ -26,6 +28,7 @@
     },
     {
       "slug": "travel",
+      "banner": "/images/apps/travel.webp",
       "name": "Travel",
       "url": "https://travel.rootz491.com/",
       "tagline": "A personal travel archive: a timeline of trips with a quiet map.",
@@ -37,6 +40,7 @@
     },
     {
       "slug": "tools",
+      "banner": "/images/apps/tools.webp",
       "name": "Tools Hub",
       "url": "https://tools.rootz491.com/",
       "tagline": "Browser-only dev utilities and a few recon tools.",
@@ -48,6 +52,7 @@
     },
     {
       "slug": "paste",
+      "banner": "/images/apps/paste.webp",
       "name": "Pastebin",
       "url": "https://paste.rootz491.com/",
       "tagline": "Share text with expiry and burn-after-read.",
@@ -59,6 +64,7 @@
     },
     {
       "slug": "request-bin",
+      "banner": "/images/apps/request-bin.webp",
       "name": "Request Bin",
       "url": "https://bin.rootz491.com/",
       "tagline": "Capture and inspect incoming webhooks.",
@@ -70,6 +76,7 @@
     },
     {
       "slug": "akira",
+      "banner": "/images/apps/akira.webp",
       "name": "Addy: Artist Gallery",
       "url": "https://akira.rootz491.com/",
       "tagline": "Portfolio for a digital artist.",
@@ -82,6 +89,7 @@
     },
     {
       "slug": "artbyshul",
+      "banner": "/images/apps/artbyshul.webp",
       "name": "Studio Youkai",
       "url": "https://artbyshul.rootz491.com/",
       "tagline": "Sketch and illustration portfolio for a digital artist.",

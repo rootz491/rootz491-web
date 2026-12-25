@@ -145,6 +145,8 @@ export const AppCategorySchema = z.enum([
 
 export const AppSchema = z.object({
   slug: z.string(),
+  /** Decorative 16:9 artwork for the card, under public/. */
+  banner: z.string().startsWith('/images/apps/'),
   name: z.string(),
   url: z.string().url(),
   tagline: z.string(),
